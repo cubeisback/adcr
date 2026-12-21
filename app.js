@@ -764,7 +764,7 @@
 /* ============================================================ 9. Волны в блоке трендбука
    Тот же рельефный шейдер, что на первом экране, но темнее. Мышь не влияет,
    рисуется в пониженном разрешении и только пока блок виден. */
-Array.prototype.forEach.call(document.querySelectorAll('.trend__waves, .promo__waves'), function (cv) {
+Array.prototype.forEach.call(document.querySelectorAll('.trend__waves, .promo__waves, .stagecard__wavecv'), function (cv) {
   'use strict';
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var gl = null;
