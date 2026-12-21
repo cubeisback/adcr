@@ -117,7 +117,7 @@
       '  c*=mix(.55,1.,smoothstep(.15,.95,s.x));',                     /* слева под заголовком темнее */
       '  c*=.52*fade;',
       '  c+=(h(gl_FragCoord.xy+fract(t))-.5)*.025;',                   /* лёгкое зерно против бандинга */
-      '  gl_FragColor=vec4(vec3(.078+max(c,0.)),1.);',
+      '  gl_FragColor=vec4(vec3(max(c,0.)),1.);',
       '}'
     ].join('\n');
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }

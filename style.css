@@ -725,14 +725,9 @@ main { position: relative; z-index: 1; }
 .nav__user:hover { background: var(--white); color: var(--black); border-color: var(--white); }
 .nav__actions { gap: 16px; }
 
-/* первый экран: тёмно-графитовый фон, заголовок по центру */
-.screen { background: var(--ink); }
-.screen::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: radial-gradient(70% 45% at 50% 22%, rgba(20,20,20,.6) 0%, rgba(20,20,20,0) 70%); }
+/* первый экран: как было до правок 21.12 — заголовок слева, подпись сверху, чёрный фон */
 .reduced-motion .screen__liquid, .reduced-motion .screen__canvas { display: none; }
 .reduced-motion .about__mark img { opacity: 1; }
-.hero__top { align-items: center; text-align: center; }
-.hero__title { text-align: center; }
 .hero:hover .hero__title { text-shadow: none; }
 
 /* цифры: статичная строка из 4 колонок между двумя линиями */
@@ -765,11 +760,10 @@ main { position: relative; z-index: 1; }
 .arrow--dark:disabled, .arrow.arrow--next.arrow--dark:disabled { background: transparent; border-color: rgba(255,255,255,.14); color: rgba(255,255,255,.3); }
 .why__ctrl { width: auto; }
 
-/* карточки «Всё об участии» и строки рейтингов: без заливок, тихий фон */
-.pcard:hover, .ratingrow:hover { background: #f5f5f5; color: var(--black); border-color: rgba(20,20,20,.1); }
-.pcard:hover .pcard__title, .pcard:hover .pcard__arrow, .ratingrow:hover .ratingrow__title, .ratingrow:hover .ratingrow__arrow { color: var(--black); }
-.pcard:hover .pcard__num, .pcard:hover .pcard__desc, .ratingrow:hover .ratingrow__num, .ratingrow:hover .ratingrow__desc { color: var(--grey); }
+/* карточки «Всё об участии» и строки рейтингов: чёрный ховер (правила выше), стрелка на месте */
 .pcard:hover .pcard__arrow, .ratingrow:hover .ratingrow__arrow { transform: none; }
+.pcard { transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.pcard__title, .pcard__num, .pcard__desc, .pcard__arrow, .ratingrow__title, .ratingrow__num, .ratingrow__desc { transition: color .3s var(--ease); }
 
 /* баллы АКАР под рейтингами */
 .akar { margin-top: 32px; }
@@ -781,10 +775,8 @@ main { position: relative; z-index: 1; }
 .akar__value { white-space: nowrap; font-family: var(--sans); font-weight: 700; font-size: clamp(32px, 2.5vw, 48px); line-height: 1.2; letter-spacing: -.02em; color: var(--black); }
 .akar__cap { font-size: 16px; line-height: 1.4; color: var(--grey); }
 
-/* жюри: остальные приглушаются, фото проявляется в цвет. Без подписей и смены формы */
+/* жюри: фото проявляется в цвет. Без подписей, без затемнения остальных */
 .jury__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.jury__grid .jcard { transition: opacity .4s var(--ease); }
-.jury__grid:hover .jcard:not(:hover) { opacity: .45; }
 .jcard__photo img { filter: grayscale(1); transition: filter .5s var(--ease), transform .8s var(--ease); }
 .jcard:hover .jcard__photo img { filter: grayscale(0); transform: scale(1.04); }
 
@@ -898,7 +890,6 @@ main { position: relative; z-index: 1; }
 
 @media (hover: none) and (pointer: coarse) {
   .btn::after { display: none; }
-  .jury__grid:hover .jcard:not(:hover) { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
