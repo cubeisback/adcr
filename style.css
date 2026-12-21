@@ -1067,3 +1067,7 @@ html { scroll-padding-top: 96px; }
 .slide:hover .ic--bars .ic__b { animation: icBar .7s var(--ease) both; }
 .slide:hover .ic--bars .ic__b2 { animation-delay: .08s; } .slide:hover .ic--bars .ic__b3 { animation-delay: .16s; } .slide:hover .ic--bars .ic__b4 { animation-delay: .24s; }
 @keyframes icBar { 0% { transform: scaleY(1); } 40% { transform: scaleY(.2); } 100% { transform: scaleY(1); } }
+
+/* «До повышения цены»: те же живые тёмные волны */
+.promo::before { display: none; }
+.promo__waves { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
