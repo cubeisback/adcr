@@ -1034,3 +1034,10 @@ html { scroll-padding-top: 96px; }
 
 /* открытка: печать ADCR лежит поверх марки с фото */
 .pc__postmark { z-index: 2; }
+
+/* кнопки: смена цвета при наведении + лёгкое пятно, идущее за курсором */
+.btn--white:hover { background: var(--grey-light); }
+.btn--ghost:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn--ghost::after { background: radial-gradient(closest-side, rgba(0,0,0,.1), rgba(0,0,0,0)); }
+.btn--ghost-dark:hover { background: var(--black); color: var(--white); }
+.btn--ghost-dark::after { background: radial-gradient(closest-side, rgba(255,255,255,.16), rgba(255,255,255,0)); }
