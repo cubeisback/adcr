@@ -1026,6 +1026,20 @@ html { scroll-padding-top: 96px; }
   .earlybar__info { padding-right: 28px; }
 }
 
-/* «Зачем участвовать»: лента выходит за правый край контейнера — следующий слайд выглядывает, слева обрезано по контейнеру */
-.slider { overflow: visible; clip-path: inset(-40px -100vw -40px 0); }
 .socials a:hover { transform: none; }
+
+/* «Зачем участвовать»: всё в рамках контейнера, 4-й слайд выглядывает внутри него */
+@media (min-width: 1181px) { .slide { width: min(424px, calc((100% - 72px) / 3.22)); } }
+
+/* кнопки: инверсия цвета в круге, который идёт за курсором */
+.btn::after { content: ""; position: absolute; left: var(--mx, 50%); top: var(--my, 50%); z-index: 2; width: 180px; height: 180px; margin: -90px 0 0 -90px;
+  border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; opacity: 1;
+  transform: scale(0); transition: transform .45s var(--ease); }
+.btn:hover::after { opacity: 1; transform: scale(1); }
+.btn--white::after, .btn--ghost::after, .btn--ghost-dark::after { background: #fff; }
+.btn--ghost, .btn--ghost-dark { isolation: auto; }
+.btn--ghost:hover, .btn--ghost-dark:hover { background: transparent; }
+.btn--ghost:hover { color: var(--white); }
+.btn--ghost-dark:hover { color: var(--black); }
+.btn::after { width: 120px; height: 120px; margin: -60px 0 0 -60px; }
+.btn--ghost-dark, .btn--ghost-dark:hover { isolation: isolate; background: var(--white); }
