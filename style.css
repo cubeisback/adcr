@@ -1025,3 +1025,6 @@ html { scroll-padding-top: 96px; }
   .earlybar__close { position: absolute; top: 6px; right: 6px; }
   .earlybar__info { padding-right: 28px; }
 }
+
+/* «Зачем участвовать»: лента выходит за правый край контейнера — следующий слайд выглядывает, слева обрезано по контейнеру */
+.slider { overflow: visible; clip-path: inset(-40px -100vw -40px 0); }
