@@ -748,33 +748,15 @@
 })();
 
 /* ============================================================ 8. Кнопки: реакция на движение мыши
-   Кнопка чуть тянется за курсором («магнит», до 6px), подпись — вдвое сильнее,
-   а под курсором внутри кнопки мягкое пятно света. Без перекатов и заливок. */
+   Кнопка стоит на месте; внутри неё за курсором плавно ходит мягкое пятно света. */
 (function () {
   'use strict';
   if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var MAX = 6;
-  Array.prototype.forEach.call(document.querySelectorAll('.btn, .arrow, .nav__user'), function (b) {
-    if (!b.querySelector('.btn__label') && b.classList.contains('btn')) {
-      var t = b.innerHTML; b.innerHTML = '<span class="btn__label">' + t + '</span>';
-    }
-    var label = b.querySelector('.btn__label');
-    var raf = 0, tx = 0, ty = 0;
-    function apply() {
-      raf = 0;
-      b.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px)';
-      if (label) label.style.transform = 'translate(' + (tx * .6).toFixed(2) + 'px,' + (ty * .6).toFixed(2) + 'px)';
-    }
+  Array.prototype.forEach.call(document.querySelectorAll('.btn'), function (b) {
     b.addEventListener('pointermove', function (e) {
-      if (b.disabled) return;
       var r = b.getBoundingClientRect();
-      var dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
-      tx = dx * MAX * 2; ty = dy * MAX * 1.4;
       b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       b.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      if (!raf) raf = requestAnimationFrame(apply);
     });
-    b.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
   });
 })();
