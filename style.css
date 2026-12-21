@@ -1041,3 +1041,7 @@ html { scroll-padding-top: 96px; }
 .btn--ghost::after { background: radial-gradient(closest-side, rgba(0,0,0,.1), rgba(0,0,0,0)); }
 .btn--ghost-dark:hover { background: var(--black); color: var(--white); }
 .btn--ghost-dark::after { background: radial-gradient(closest-side, rgba(255,255,255,.16), rgba(255,255,255,0)); }
+
+/* трендбук: живые тёмные волны (тот же шейдер, что на первом экране) */
+.trend::before { display: none; }
+.trend__waves { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
