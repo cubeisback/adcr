@@ -68,13 +68,59 @@
       input.style.borderColor = ok ? '' : '#BBBCBD';
       input.setCustomValidity(ok ? '' : 'Укажите корректный e-mail');
       if (!ok) { input.reportValidity(); return; }
+      var consent = $('#subscribeConsent');
+      if (consent && !consent.checked) {
+        consent.closest('.consent').classList.add('is-error');
+        consent.focus();
+        return;
+      }
       input.value = '';
+      if (consent) consent.checked = false;
       var btn = form.querySelector('button');
       var was = btn.textContent;
       btn.textContent = 'Готово ✓';
       setTimeout(function () { btn.textContent = was; }, 1800);
     });
+    var consentEl = $('#subscribeConsent');
+    if (consentEl) consentEl.addEventListener('change', function () { consentEl.closest('.consent').classList.remove('is-error'); });
   }
+
+  /* ============================================================ 2a. Закреплённая шапка и плашка ранней цены */
+  (function () {
+    var nav = $('.nav'), bar = $('#earlybar'), heroEl = $('#screen'), foot = $('#footer');
+    var closed = false;
+    try { closed = sessionStorage.getItem('earlybarClosed') === '1'; } catch (e) {}
+    var DEADLINE = new Date('2027-04-09T23:59:59+03:00').getTime();
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset;
+      if (nav) nav.classList.toggle('is-scrolled', y > 40);
+      if (!bar) return;
+      var heroEnd = heroEl ? heroEl.querySelector('.hero').getBoundingClientRect().bottom : 0;
+      var footTop = foot ? foot.getBoundingClientRect().top : Infinity;
+      var show = !closed && Date.now() < DEADLINE && heroEnd < 0 && footTop > window.innerHeight * .6;
+      bar.classList.toggle('is-on', show);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+    if (!bar) return;
+    $('#earlyClose').addEventListener('click', function () {
+      closed = true; bar.classList.remove('is-on');
+      try { sessionStorage.setItem('earlybarClosed', '1'); } catch (e) {}
+    });
+    var cells = {};
+    bar.querySelectorAll('[data-t]').forEach(function (el) { cells[el.getAttribute('data-t')] = el; });
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var left = Math.max(0, Math.floor((DEADLINE - Date.now()) / 1000));
+      cells.d.textContent = pad(Math.floor(left / 86400));
+      cells.h.textContent = pad(Math.floor(left % 86400 / 3600));
+      cells.m.textContent = pad(Math.floor(left % 3600 / 60));
+      cells.s.textContent = pad(left % 60);
+      if (!left) bar.classList.remove('is-on');
+    }
+    tick(); setInterval(tick, 1000);
+  })();
 
   /* ============================================================ 3. Тёмный первый экран: волны + буквы ADCR
      Два canvas размером с окно (position: fixed внутри .screen с clip-path), поэтому
