@@ -1177,3 +1177,8 @@ html { scroll-padding-top: 96px; }
   .footer__cols { row-gap: 16px; }
   .footer__brand { margin-bottom: 16px; }
 }
+.mnav__bottom { display: flex; flex-direction: column; gap: 24px; }
+.mnav__socials { display: flex; gap: 20px; }
+.mnav__socials img { width: 28px; height: 28px; }
+@media (max-width: 1180px) { .footer__heading { align-items: flex-start; } }
+@media (max-width: 720px) { .calrow__num { display: none; } }
