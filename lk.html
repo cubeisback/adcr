@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный кабинет — ADCR Awards 2027</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css?v=202612221200">
+<link rel="stylesheet" href="lk.css?v=202612221200">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body class="lk-page">
+
+<!-- ============================================================ Шапка (как на главной) -->
+<header class="nav" aria-label="Главное меню">
+  <a class="nav__logo" href="index.html" aria-label="ADCR Awards — на главную"><img src="assets/logo-small.svg" alt="ADCR" width="50" height="56"></a>
+  <nav class="nav__menu" aria-label="Навигация по сайту">
+    <a href="index.html#about">О клубе</a>
+    <a href="index.html#about">О конкурсе</a>
+    <a href="index.html#categories">Категории и требования</a>
+    <a href="index.html#jury">Жюри</a>
+    <a href="index.html#participation">Стоимость</a>
+    <a href="index.html#ratings">Победители</a>
+    <a href="index.html#partners">Партнёры</a>
+    <a href="index.html#footer">Блог</a>
+    <a href="index.html#footer">Контакты</a>
+    <a href="index.html#footer">Трендбук</a>
+    <a href="index.html#footer">FAQ</a>
+  </nav>
+  <div class="nav__actions">
+    <a class="nav__user is-active" href="lk.html#works" aria-label="Личный кабинет" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.6-4.6 4.1-7 8.5-7s7.9 2.4 8.5 7z"/></svg></a>
+    <a class="btn btn--white btn--sm nav__cta" href="#submit">Подать работу</a>
+    <button class="nav__burger" id="navBurger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navMenuMobile"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="navMenuMobile" aria-hidden="true">
+  <nav class="mnav__menu" aria-label="Меню">
+    <a href="index.html#about">О клубе</a><a href="index.html#about">О конкурсе</a><a href="index.html#categories">Категории и требования</a><a href="index.html#jury">Жюри</a>
+    <a href="index.html#participation">Стоимость</a><a href="index.html#ratings">Победители</a><a href="index.html#partners">Партнёры</a><a href="index.html#footer">Блог</a>
+    <a href="index.html#footer">Контакты</a><a href="index.html#footer">Трендбук</a><a href="index.html#footer">FAQ</a>
+  </nav>
+  <div class="mnav__bottom">
+    <div class="socials mnav__socials" aria-label="Соцсети">
+      <a href="#" aria-label="ВКонтакте"><img src="assets/soc-vk.svg" alt="" width="24" height="24"></a>
+      <a href="#" aria-label="Telegram"><img src="assets/soc-tg.svg" alt="" width="24" height="24"></a>
+      <a href="#" aria-label="Pinterest"><img src="assets/soc-p.svg" alt="" width="24" height="24"></a>
+    </div>
+    <a class="btn btn--white mnav__cta" href="#submit">Подать работу</a>
+  </div>
+</div>
+
+<!-- ============================================================ Заголовок кабинета -->
+<section class="lk-head">
+  <div class="container lk-head__row">
+    <div>
+      <p class="lk-head__label">Личный кабинет участника / XXIII сезон</p>
+      <h1 class="lk-head__title">Студия «Линия»</h1>
+    </div>
+    <div class="lk-head__meta">
+      <span>name@studio.ru</span>
+      <a href="#" class="lk-head__out">Выйти</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Меню кабинета -->
+<nav class="lk-tabs" aria-label="Разделы кабинета">
+  <div class="container"><div class="lk-tabs__row" id="lkTabs">
+    <a href="#profile" data-tab="profile">Профиль</a>
+    <a href="#company" data-tab="company">Компания</a>
+    <a href="#associations" data-tab="associations">Ассоциации</a>
+    <a href="#submit" data-tab="submit">Подать работу</a>
+    <a href="#works" data-tab="works">Мои работы</a>
+    <a href="#bills" data-tab="bills">Счета и оплата <span class="lk-tabs__badge" id="billsBadge" hidden></span></a>
+    <a href="#voting" data-tab="voting">Голосование</a>
+  </div></div>
+</nav>
+
+<main class="lk container" id="lk">
+
+  <!-- ===================================== Мои работы -->
+  <section class="lk-screen" data-screen="works" aria-labelledby="worksTitle">
+    <div class="lk-screen__head">
+      <h2 class="lk-h2" id="worksTitle">Мои работы</h2>
+      <a class="btn btn--dark" href="#submit">Подать работу</a>
+    </div>
+    <div class="lk-notice" id="worksUnpaid" hidden>
+      <span id="worksUnpaidText"></span>
+      <a class="btn btn--dark btn--sm" href="#bills">Перейти к оплате</a>
+    </div>
+    <div class="works" id="worksGrid"></div>
+    <div class="lk-empty" id="worksEmpty" hidden>
+      <p class="lk-h3">Пока нет работ</p>
+      <a class="btn btn--dark" href="#submit">Подать работу</a>
+    </div>
+  </section>
+
+  <!-- ===================================== Подать работу -->
+  <section class="lk-screen" data-screen="submit" aria-labelledby="submitTitle">
+    <div class="lk-screen__head">
+      <h2 class="lk-h2" id="submitTitle">Подать работу</h2>
+    </div>
+    <p class="lk-label">Выберите блок</p>
+    <div class="lk-cats" id="catTiles"></div>
+    <p class="lk-muted" id="noCatHint">От блока зависят поля заявки, номинации и стоимость.</p>
+
+    <form class="form" id="workForm" hidden novalidate>
+      <div class="lk-rules">
+        <b>Перед подачей работы ознакомьтесь с <a href="#">Регламентом конкурса</a>.</b>
+        <span>Члены жюри не должны знать, какому участнику принадлежит работа. В файлах, ссылках, титрах и текстах не допускаются логотипы, названия и другие материалы, по которым можно узнать участника.</span>
+        <span data-only="rd">Участвовать могут только российские компании, работающие на территории РФ.</span>
+      </div>
+
+      <div class="field" data-only="rd"><label class="field__label" for="fCompany">Наименование компании / агентства *</label><input class="input" id="fCompany" value="Студия «Линия»"><p class="field__hint field__hint--strong">Будет использоваться Оргкомитетом в СМИ и иных материалах. Исправлению после отправки не подлежит.</p></div>
+      <div class="field" data-only="mk"><label class="field__label" for="fAuthor">Наименование исполнителя *</label><input class="input" id="fAuthor" placeholder="Имя и фамилия"><p class="field__hint field__hint--strong">Как должно быть указано в дипломе. Исправлению после отправки не подлежит.</p></div>
+      <div class="field"><label class="field__label" for="fTitle">Название работы *</label><input class="input" id="fTitle"><p class="field__hint">Будет использоваться Оргкомитетом в СМИ и иных материалах.</p></div>
+      <div class="field" data-only="rd"><label class="field__label" for="fClient">Название компании клиента / бренда *</label><input class="input" id="fClient"><p class="field__hint">Если исполнитель и клиент совпадают, заполняйте от третьего лица.</p></div>
+      <div class="field"><span class="field__label">Период реализации: с 1 марта 2026 г. по август 2027 г. *</span><div class="field__pair"><input class="input" placeholder="дд.мм.гг" aria-label="Начало"><input class="input" placeholder="дд.мм.гг" aria-label="Окончание"></div></div>
+      <div class="grid2" data-only="rd">
+        <div class="field"><label class="field__label" for="fAccepted">Принято клиентом *</label><select class="input" id="fAccepted"><option>— выбрать —</option><option>Да</option><option>Нет</option></select></div>
+        <div class="field"><label class="field__label" for="fRegion">Региональный участник *</label><select class="input" id="fRegion"><option>— выбрать —</option><option>Да</option><option>Нет</option></select></div>
+      </div>
+
+      <div class="form__box">
+        <div class="field"><label class="field__label" for="fSub">Категория *</label><select class="input" id="fSub"></select></div>
+        <fieldset class="field"><legend class="field__label">Номинация *</legend><div class="choices" id="fNoms"></div></fieldset>
+        <p class="field__hint">Одна работа подаётся в одну номинацию. Чтобы подать её ещё куда-то, скопируйте её в «Моих работах».</p>
+      </div>
+
+      <div class="field" id="fCommWrap" hidden><label class="field__label" for="fComm">Коммуникационная задача *</label><textarea class="input" id="fComm" rows="3"></textarea><p class="field__hint">До 600 символов. Только для номинаций «Мастерство».</p></div>
+      <div class="field"><label class="field__label" for="fD1">Краткое описание проекта *</label><textarea class="input" id="fD1" rows="3"></textarea><p class="field__hint">До 600 символов в каждом поле. Оргкомитет рекомендует адаптировать текст под номинацию.</p></div>
+      <div class="field"><label class="field__label" for="fD2">Цели и задачи проекта *</label><textarea class="input" id="fD2" rows="3"></textarea></div>
+      <div class="field"><label class="field__label" for="fD3">Реализация проекта *</label><textarea class="input" id="fD3" rows="3"></textarea></div>
+      <div class="field"><label class="field__label" for="fD4" id="fD4Label">Результаты проекта *</label><textarea class="input" id="fD4" rows="3"></textarea></div>
+
+      <div class="grid2" data-only="mk">
+        <div class="field"><label class="field__label" for="fSchool">Школа / вуз *</label><input class="input" id="fSchool"></div>
+        <div class="field"><label class="field__label" for="fCurator">Куратор</label><input class="input" id="fCurator" placeholder="ФИО"></div>
+      </div>
+
+      <div class="form__group">
+        <h3 class="lk-h3" id="teamTitle">Состав креативной команды</h3>
+        <div class="team" id="team"></div>
+        <button type="button" class="btn btn--line btn--sm" id="addMember">+ Добавить участника</button>
+        <p class="field__hint" id="teamHint"></p>
+      </div>
+
+      <div class="form__group">
+        <h3 class="lk-h3">Файлы</h3>
+        <div class="grid2">
+          <div class="field"><span class="field__label">Обложка работы *</span><label class="file"><input type="file" accept="image/*"><span>Выберите файл</span></label><p class="field__hint">Публикуется в общем списке работ и в «Победителях». JPG/PNG 450×350 px, до 1 Мб.</p></div>
+          <div class="field"><span class="field__label">Презентация</span><label class="file"><input type="file" accept="application/pdf"><span>Выберите файл</span></label><p class="field__hint">Только PDF. Подписывайте файл анонимно.</p></div>
+          <div class="field"><span class="field__label">Изображения / анимация</span><label class="file"><input type="file" multiple><span>Выберите файлы</span></label><p class="field__hint">Можно сразу несколько. Ширина от 1772 px, от 150 DPI.</p></div>
+          <div class="field"><span class="field__label">Аудио</span><label class="file"><input type="file" accept="audio/mpeg"><span>Выберите файл</span></label><p class="field__hint">MP3.</p></div>
+          <div class="field"><label class="field__label" for="fVideo">Ссылки на видео</label><input class="input" id="fVideo"><p class="field__hint">Vimeo, VK Видео, KinoScope или Google Диск с открытым доступом (до 10 ссылок).</p></div>
+          <div class="field"><label class="field__label" for="fSite">Ссылки на веб-сайт</label><input class="input" id="fSite"><p class="field__hint">До 10 ссылок.</p></div>
+        </div>
+        <p class="field__hint">Общий объём файлов до 100 Мб. Язык: русский или русские субтитры.</p>
+      </div>
+
+      <div class="form__total">
+        <div class="form__price"><span>Стоимость участия</span><b id="fPrice">0 ₽</b></div>
+        <p class="lk-muted" id="fPayNote"></p>
+        <label class="check"><input type="checkbox" id="fAgree" checked><span class="check__box" aria-hidden="true"></span><span>Принимаю условия соглашения на обработку персональных данных</span></label>
+        <div class="form__actions">
+          <button type="button" class="btn btn--line" id="fPreview">Предпросмотр</button>
+          <button type="submit" class="btn btn--dark" id="fSend">Отправить работу</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===================================== Работа отправлена -->
+  <section class="lk-screen" data-screen="done" aria-labelledby="doneTitle">
+    <div class="lk-done">
+      <p class="lk-label">Работа отправлена</p>
+      <h2 class="lk-h2" id="doneTitle">Ваша работа принята на модерацию</h2>
+      <p class="lk-lead">Вы можете редактировать её до конца приёма заявок. Вопросы: <a href="mailto:adcrclub@akarussia.ru">adcrclub@akarussia.ru</a></p>
+      <div class="lk-done__actions">
+        <a class="btn btn--dark" href="#bills" id="donePay" hidden></a>
+        <a class="btn btn--line" href="#submit">Подать ещё работу</a>
+        <a class="btn btn--line" href="#works">Мои работы</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================== Счета и оплата -->
+  <section class="lk-screen" data-screen="bills" aria-labelledby="billsTitle">
+    <div class="lk-screen__head"><h2 class="lk-h2" id="billsTitle">Счета и оплата</h2></div>
+    <div class="pay">
+      <div class="pay__list">
+        <h3 class="lk-h3">К оплате</h3>
+        <p class="lk-muted">Отметьте работы, которые хотите оплатить. Можно все сразу одним платежом.</p>
+        <label class="check pay__all" id="payAllWrap"><input type="checkbox" id="payAll"><span class="check__box" aria-hidden="true"></span><span>Выбрать все</span></label>
+        <div id="payRows"></div>
+        <p class="pay__empty" id="payEmpty" hidden>Все работы оплачены.</p>
+      </div>
+      <aside class="pay__box" id="payBox">
+        <div id="payForm">
+          <p class="lk-label">Итого</p>
+          <p class="pay__total" id="payTotal">0 ₽</p>
+          <p class="lk-muted" id="payLine"></p>
+          <div class="pay__methods">
+            <label class="radio"><input type="radio" name="payMethod" value="invoice" checked><span class="radio__dot" aria-hidden="true"></span><span><b>Счёт для юрлица</b><br><small>Счёт-оферта по реквизитам из раздела «Компания»</small></span></label>
+            <label class="radio"><input type="radio" name="payMethod" value="card"><span class="radio__dot" aria-hidden="true"></span><span><b>Картой или СБП</b><br><small>Оплата онлайн, чек придёт на почту</small></span></label>
+          </div>
+          <button type="button" class="btn btn--dark pay__btn" id="payBtn">Выставить счёт</button>
+        </div>
+        <div id="payDone" hidden>
+          <p class="lk-label">Готово</p>
+          <p class="lk-h3" id="payDoneTitle"></p>
+          <p class="lk-muted" id="payDoneText"></p>
+          <a class="btn btn--dark" href="#" id="payDoneDoc">Скачать счёт-оферту</a>
+          <button type="button" class="btn btn--line" id="payDoneOk">Хорошо</button>
+        </div>
+      </aside>
+    </div>
+
+    <h3 class="lk-h3 bills-title">История счетов</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>№</th><th>Дата</th><th>Что оплачено</th><th>Статус</th><th>Сумма</th><th></th></tr></thead>
+        <tbody id="billsRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================================== Профиль -->
+  <section class="lk-screen" data-screen="profile" aria-labelledby="profileTitle">
+    <div class="lk-screen__head"><h2 class="lk-h2" id="profileTitle">Профиль</h2></div>
+    <form class="form form--grid" novalidate data-save>
+      <div class="field span2"><label class="field__label" for="p1">Контактное лицо *</label><input class="input" id="p1" value="Александра Смирнова"></div>
+      <div class="field"><label class="field__label" for="p2">Мобильный телефон *</label><input class="input" id="p2" type="tel" value="+7 (900) 000-00-00"></div>
+      <div class="field"><label class="field__label" for="p3">Рабочий телефон</label><input class="input" id="p3" type="tel"></div>
+      <div class="field span2"><label class="field__label" for="p5">Email *</label><input class="input" id="p5" type="email" value="name@studio.ru"></div>
+      <div class="form__group span2">
+        <h3 class="lk-h3">Соцсети</h3>
+        <div class="grid2">
+          <div class="field"><label class="field__label" for="p4">Telegram *</label><input class="input" id="p4" placeholder="@username"><p class="field__hint">Менеджер свяжется здесь, если с работой что-то не так.</p></div>
+          <div class="field"><label class="field__label" for="p8">Другие соцсети</label><div class="links" id="socLinks"><input class="input" id="p8" placeholder="Ссылка на профиль: VK, Behance и др."></div><button type="button" class="btn btn--line btn--sm" id="addSoc">+ Добавить ссылку</button></div>
+        </div>
+      </div>
+      <div class="form__group span2">
+        <h3 class="lk-h3">Смена пароля</h3>
+        <div class="grid2">
+          <div class="field"><label class="field__label" for="p6">Новый пароль</label><input class="input" id="p6" type="password" autocomplete="new-password"></div>
+          <div class="field"><label class="field__label" for="p7">Повторите пароль</label><input class="input" id="p7" type="password" autocomplete="new-password"></div>
+        </div>
+      </div>
+      <div class="form__actions span2"><span class="form__saved" hidden>Сохранено</span><button type="submit" class="btn btn--dark">Сохранить</button></div>
+    </form>
+  </section>
+
+  <!-- ===================================== Компания -->
+  <section class="lk-screen" data-screen="company" aria-labelledby="companyTitle">
+    <div class="lk-screen__head"><h2 class="lk-h2" id="companyTitle">Компания</h2></div>
+    <form class="form form--grid" novalidate data-save>
+      <div class="lk-alert span2"><span class="lk-alert__ico" aria-hidden="true">!</span>Заполняйте данные о компании корректно! Они будут использованы для формирования счёта.</div>
+      <div class="field span2"><label class="field__label" for="c1">Наименование компании / агентства *</label><input class="input" id="c1" value="Студия «Линия»"><p class="field__hint">Данное название будет использоваться Оргкомитетом в СМИ и в иных материалах.</p></div>
+      <div class="field span2"><label class="field__label" for="c2">Веб-сайт компании / агентства</label><input class="input" id="c2" type="url"></div>
+      <div class="field"><label class="field__label" for="c3">ИНН</label><input class="input" id="c3" inputmode="numeric"></div>
+      <div class="field"><label class="field__label" for="c4">КПП</label><input class="input" id="c4" inputmode="numeric"></div>
+      <div class="field span2"><label class="field__label" for="c5">Юридическое наименование компании / агентства *</label><input class="input" id="c5"></div>
+      <div class="field"><label class="field__label" for="c6">Страна *</label><input class="input" id="c6" value="Россия"></div>
+      <div class="field"><label class="field__label" for="c7">Город *</label><input class="input" id="c7"></div>
+      <div class="field span2"><label class="field__label" for="c8">Юридический адрес *</label><input class="input" id="c8"></div>
+      <div class="field span2"><label class="field__label" for="c9">Фактический адрес *</label><input class="input" id="c9"></div>
+      <div class="field"><label class="field__label" for="c10">БИК</label><input class="input" id="c10" inputmode="numeric"></div>
+      <div class="field"><label class="field__label" for="c11">Банк</label><input class="input" id="c11"></div>
+      <div class="field"><label class="field__label" for="c12">Корр. счёт</label><input class="input" id="c12" inputmode="numeric"></div>
+      <div class="field"><label class="field__label" for="c13">Расчётный счёт</label><input class="input" id="c13" inputmode="numeric"></div>
+      <div class="form__actions span2"><span class="form__saved" hidden>Сохранено</span><button type="submit" class="btn btn--dark">Сохранить</button></div>
+    </form>
+  </section>
+
+  <!-- ===================================== Ассоциации -->
+  <section class="lk-screen" data-screen="associations" aria-labelledby="assocTitle">
+    <div class="lk-screen__head"><h2 class="lk-h2" id="assocTitle">Ассоциации</h2></div>
+    <form class="form" novalidate data-save>
+      <div>
+        <h3 class="lk-h3">Членство в ассоциациях</h3>
+        <p class="lk-muted">Отметьте все ассоциации, в которых состоит компания.</p>
+      </div>
+      <div class="choices">
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>Резидент клуба Арт-директоров России (ADCR)</span></label>
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>Ассоциация коммуникационных агентств России (АКАР)</span></label>
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>Ассоциация брендинговых компаний России (АБКР)</span></label>
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>Ассоциация компаний-консультантов в сфере общественных связей (АКОС)</span></label>
+      </div>
+      <div class="form__actions"><span class="form__saved" hidden>Сохранено</span><button type="submit" class="btn btn--dark">Сохранить</button></div>
+    </form>
+  </section>
+
+  <!-- ===================================== Голосование -->
+  <section class="lk-screen" data-screen="voting" aria-labelledby="votingTitle">
+    <div class="lk-screen__head"><h2 class="lk-h2" id="votingTitle">Голосование</h2></div>
+    <p class="lk-lead">Онлайн-голосование пройдёт с 6 по 22 сентября. Здесь появятся результаты по вашим работам.</p>
+  </section>
+
+</main>
+
+<!-- ============================================================ Предпросмотр -->
+<div class="modal" id="preview" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+    <div class="modal__cover" id="pvCover"></div>
+    <div class="modal__body">
+      <p class="lk-label">Так работу увидит жюри: без названия компании и команды</p>
+      <h2 class="lk-h3" id="pvTitle"></h2>
+      <p class="lk-muted" id="pvCat"></p>
+      <p>Здесь будут описание, цели и задачи, реализация и результаты, а под ними изображения, видео и презентация.</p>
+      <button type="button" class="btn btn--line" id="pvClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ Подвал (как на главной, без подписки) -->
+<footer class="footer lk-footer" id="footer">
+  <div class="container">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="assets/logo-small.svg" alt="ADCR" width="66" height="74"></div>
+        <p>Art Directors Club<br>Russia Москва</p>
+      </div>
+      <nav class="footer__menu" aria-label="Меню подвала 1">
+        <a href="index.html#about">О клубе</a><a href="index.html#about">О конкурсе</a><a href="index.html#categories">Категории и требования</a><a href="index.html#jury">Жюри</a>
+      </nav>
+      <nav class="footer__menu" aria-label="Меню подвала 2">
+        <a href="index.html#participation">Стоимость</a><a href="index.html#ratings">Победители</a><a href="index.html#partners">Партнёры</a><a href="index.html#footer">Блог</a>
+      </nav>
+      <nav class="footer__menu" aria-label="Меню подвала 3">
+        <a href="index.html#footer">Контакты</a><a href="index.html#footer">Трендбук</a><a href="index.html#footer">FAQ</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© ADCR Awards 2026</span>
+      <a href="#">Пользовательское соглашение</a>
+      <a href="#">Обработка персональных данных</a>
+      <div class="socials" aria-label="Соцсети">
+        <a href="#" aria-label="ВКонтакте"><img src="assets/soc-vk.svg" alt="" width="24" height="24"></a>
+        <a href="#" aria-label="Telegram"><img src="assets/soc-tg.svg" alt="" width="24" height="24"></a>
+        <a href="#" aria-label="Pinterest"><img src="assets/soc-p.svg" alt="" width="24" height="24"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="lk.js?v=202612221200"></script>
+</body>
+</html>
