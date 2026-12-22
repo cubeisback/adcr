@@ -59,7 +59,7 @@
   var DISCOUNT = 0.1; // скидка за членство в ассоциациях и Клубе (Реклама и Дизайн)
 
   /* ============================================================ демо-данные */
-  var KEY = 'adcr-lk-demo-v4';
+  var KEY = 'adcr-lk-demo-v5';
   var SEED = {
     uid: 100, assoc: [], msgDismissed: false, messenger: '',
     company: { c1: 'Студия «Линия»', c3: '7701234567', c4: '770101001', c5: 'ООО «Линия»', c6: 'Россия', c7: 'Москва', c8: '125009, г. Москва, ул. Тверская, д. 7, оф. 12', c9: '', c10: '044525225', c11: 'ПАО Сбербанк', c12: '30101810400000000225', c13: '40702810938000012345' },
@@ -67,10 +67,11 @@
       { id: 1, title: 'Ребрендинг кооператива «Поле»', cat: 'design', sub: 1, nom: 'Айдентика', status: 'Проверена', paid: true, team: 1, cover: 'assets/cases/krylya-lyubvi.jpg', images: ['assets/cases/krylya-lyubvi.jpg', 'assets/cases/lososiny.jpg', 'assets/cases/dogumentalki.jpg'] },
       { id: 2, title: 'Ребрендинг кооператива «Поле»', cat: 'design', sub: 1, nom: 'Дизайн упаковки', status: 'Новая', paid: false, team: 1, cover: 'assets/cases/krylya-lyubvi.jpg', images: [] },
       { id: 3, title: 'Кампания «Город слышит»', cat: 'ad', sub: 0, nom: 'Мастерство – музыка и звук', status: 'Новая', paid: false, team: 1, cover: 'assets/cases/dogumentalki.jpg', images: [] },
+      { id: 5, title: 'Сайт кооператива «Поле»', cat: 'design', sub: 0, nom: 'Дизайн пользовательского интерфейса и опыт пользователя для веб-сайтов', status: 'Проверена', paid: true, team: 1, cover: 'assets/cases/krylya-lyubvi.jpg', images: [] },
       { id: 4, title: 'Шрифт «Северный»', cat: 'stud', sub: 0, nom: 'Шрифт и типографика', status: 'На голосовании', paid: true, team: 2, cover: 'assets/cases/lososiny.jpg', images: [] }
     ],
     bills: [
-      { id: '2719', date: '03.12.2026', works: [1], sum: 34000, status: 'Оплачен', doc: 'Счёт-оферта' },
+      { id: '2719', date: '03.12.2026', works: [1, 5], sum: 68000, status: 'Оплачен', doc: 'Счёт-оферта' },
       { id: '2724', date: '10.12.2026', works: [4], sum: 6000, status: 'Оплачен', doc: 'Чек' }
     ]
   };
@@ -433,8 +434,12 @@
       $('#payDoneDoc').textContent = payState === 'card' ? 'Скачать чек' : 'Скачать счёт-оферту';
     }
     $('#billsRows').innerHTML = data.bills.map(function (b) {
-      var what = b.works.map(function (id) { var w = workById(id); return w ? w.nom : 'Работа удалена'; }).join(', ');
-      return '<tr><td>' + esc(b.id) + '</td><td>' + esc(b.date) + '</td><td>' + esc(what) + '</td><td><span class="tag' + (b.status === 'Оплачен' ? ' tag--on' : '') + '">' + esc(b.status) + '</span></td><td>' + fmt(b.sum) + ' ₽</td><td><a href="#">' + esc(b.doc) + '</a></td></tr>';
+      var what = '<ul class="bill-items">' + b.works.map(function (id) {
+        var w = workById(id);
+        if (!w) return '<li class="bill-item"><span class="bill-item__info"><span class="bill-item__title">Работа удалена</span></span></li>';
+        return '<li class="bill-item"><span class="bill-item__info"><span class="bill-item__title">' + esc(w.title) + '</span><span class="bill-item__cat">' + esc(catLine(w) + ' · ' + w.nom) + '</span></span><span class="bill-item__sum">' + fmt(finalPrice(w)) + ' ₽</span></li>';
+      }).join('') + '</ul>';
+      return '<tr><td>' + esc(b.id) + '</td><td>' + esc(b.date) + '</td><td>' + what + '</td><td><span class="tag' + (b.status === 'Оплачен' ? ' tag--on' : '') + '">' + esc(b.status) + '</span></td><td>' + fmt(b.sum) + ' ₽</td><td><a href="#">' + esc(b.doc) + '</a></td></tr>';
     }).join('');
   }
   $('#payRows').addEventListener('change', function (e) {

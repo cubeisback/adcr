@@ -306,3 +306,14 @@ select.input { appearance: none; padding-right: 44px; background: var(--white) u
 .req-form .modal__body { gap: 20px; }
 .req-form__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .req-form .form__actions .btn { align-self: auto; }
+
+/* история счетов: список работ в заказе */
+.table td { vertical-align: top; }
+.bill-items { display: flex; flex-direction: column; gap: 10px; min-width: 360px; padding-right: 24px; }
+.bill-item { display: flex; justify-content: space-between; gap: 16px; }
+.bill-item + .bill-item { padding-top: 10px; border-top: 1px dashed rgba(20,20,20,.16); }
+.bill-item__info { display: flex; flex-direction: column; gap: 2px; }
+.bill-item__title { font-weight: 500; }
+.bill-item__cat { font-size: 13px; color: var(--grey); }
+.bill-item__sum { white-space: nowrap; color: var(--grey); font-size: 14px; }
+.table { min-width: 900px; }
