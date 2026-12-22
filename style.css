@@ -1097,3 +1097,83 @@ html { scroll-padding-top: 96px; }
 .case__award::before { width: 6px; height: 6px; }
 .slider { cursor: grab; user-select: none; -webkit-user-select: none; } .slider.is-drag { cursor: grabbing; }
 @media (max-width: 1180px) { .trend__title { font-size: 40px; } } @media (max-width: 720px) { .trend__title { font-size: 30px; } .trend__text { gap: 16px; } }
+
+/* ==================================================================
+   Мобильная версия (22.12): шапка с бургером, правки размеров
+   ================================================================== */
+.callist { margin: 0; padding: 0; list-style: none; }
+.nav__burger { display: none; }
+.mnav { display: none; }
+.rv-dots { display: none; }
+@media (max-width: 1180px) {
+  .nav { padding-left: var(--pad-x); padding-right: var(--pad-x); }
+  .nav__cta { display: none; }
+  .nav__burger { position: relative; display: block; flex: none; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: transparent; cursor: pointer; }
+  .nav__burger span { position: absolute; left: 12px; right: 12px; height: 1.5px; background: var(--white); transition: transform .35s var(--ease), top .35s var(--ease); }
+  .nav__burger span:first-child { top: 15px; } .nav__burger span:last-child { top: 23px; }
+  .is-mnav .nav__burger span:first-child { top: 19px; transform: rotate(45deg); }
+  .is-mnav .nav__burger span:last-child { top: 19px; transform: rotate(-45deg); }
+  .is-mnav .nav { background: var(--ink); }
+  .mnav { position: fixed; inset: 0; z-index: 29; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 104px var(--pad-x) 32px;
+    background: var(--ink); color: var(--white); overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s linear .3s; }
+  .is-mnav .mnav { opacity: 1; visibility: visible; transition: opacity .3s var(--ease), visibility 0s; }
+  .is-mnav body { overflow: hidden; }
+  .mnav__menu { display: flex; flex-direction: column; }
+  .mnav__menu a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+  .mnav__cta { align-self: stretch; justify-content: center; }
+  .is-mnav .earlybar { opacity: 0; visibility: hidden; }
+}
+@media (max-width: 720px) {
+  /* шапка */
+  .nav { height: 64px; padding-top: 8px; padding-bottom: 8px; }
+  .nav__logo { width: 36px; height: 40px; }
+  .nav__actions { gap: 8px; }
+  .screen { padding-top: 64px; }
+  .mnav { padding-top: 88px; }
+  html { scroll-padding-top: 72px; }
+
+  /* типографика */
+  .hero__title { font-size: 64px; }
+  .hero__label { font-size: 13px; }
+  .hero__desc { font-size: 16px; line-height: 1.45; }
+  .stage__title { font-size: 32px; }
+  .why__title, .cases__title, .reviews__title, .footer__title,
+  .cats__title, .part__title, .cal__title, .ratings__title, .jury__title, .partners__title { font-size: 32px; line-height: 1.15; }
+  .slide__title, .case__name, .pcard__title, .ratingrow__title { font-size: 20px; }
+  .trend__title { font-size: 28px; }
+  .stagecard__title { font-size: 28px; }
+  .about__lead { font-size: 20px; }
+
+  /* отзывы: точки под слайдером */
+  .rv-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+  .rv-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.3); transition: background-color .3s var(--ease), width .3s var(--ease); }
+  .rv-dots span.is-on { width: 20px; border-radius: 3px; background: var(--white); }
+
+  /* календарь: строки по содержимому, без лишнего отступа */
+  .calrow { height: auto; min-height: 0; padding: 14px 12px; }
+  .stagecard { width: 100%; min-height: 0; padding: 24px; }
+
+  /* рейтинги: номер над заголовком */
+  .ratingrow { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 20px 0; align-items: start; }
+  .ratingrow__num { grid-column: 1 / -1; }
+  .ratingrow__title { grid-column: 1; max-width: none; }
+  .ratingrow__arrow { grid-column: 2; grid-row: 2; font-size: 26px; }
+  .ratingrow__desc { grid-column: 1 / -1; }
+
+  /* баллы АКАР */
+  .akar__title { font-size: 18px; padding-top: 16px; }
+  .akar__grid { margin-top: 16px; padding: 8px 0; }
+  .akar__item { min-height: 0; padding: 12px 12px 16px; gap: 4px; }
+  .akar__value { font-size: 28px; }
+  .akar__cap { font-size: 13px; }
+
+  /* подписка */
+  .subscribe { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; width: 100%; max-width: none; gap: 8px; }
+  .subscribe__field { flex: 1 1 100%; width: 100%; height: 49px; }
+  .subscribe .btn { flex: 1 1 100%; justify-content: center; }
+  .consent { flex: 1 1 100%; }
+
+  /* подвал: меню без разрывов между группами */
+  .footer__cols { row-gap: 16px; }
+  .footer__brand { margin-bottom: 16px; }
+}

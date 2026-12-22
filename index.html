@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADCR Awards 2027 — Конкурс Клуба Арт-директоров России</title>
 <meta name="description" content="ADCR Awards — профессиональный конкурс Art Directors Club Russia. XXIII сезон 2027: старт 10 марта. Семь причин подать заявку.">
-<link rel="stylesheet" href="style.css?v=202612221033">
+<link rel="stylesheet" href="style.css?v=202612221051">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -28,9 +28,18 @@
   </nav>
   <div class="nav__actions">
     <a class="nav__user" href="#footer" aria-label="Войти в личный кабинет"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.6-4.6 4.1-7 8.5-7s7.9 2.4 8.5 7z"/></svg></a>
-    <a class="btn btn--white btn--sm" href="#why">Подать работу</a>
+    <a class="btn btn--white btn--sm nav__cta" href="#why">Подать работу</a>
+    <button class="nav__burger" id="navBurger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navMenuMobile"><span></span><span></span></button>
   </div>
 </header>
+<div class="mnav" id="navMenuMobile" aria-hidden="true">
+  <nav class="mnav__menu" aria-label="Меню">
+    <a href="#about">О клубе</a><a href="#about">О конкурсе</a><a href="#categories">Категории и требования</a><a href="#jury">Жюри</a>
+    <a href="#participation">Стоимость</a><a href="#ratings">Победители</a><a href="#partners">Партнёры</a><a href="#footer">Блог</a>
+    <a href="#footer">Контакты</a><a href="#footer">Трендбук</a><a href="#footer">FAQ</a>
+  </nav>
+  <a class="btn btn--white mnav__cta" href="#why">Подать работу</a>
+</div>
 
 <main id="top">
 
@@ -208,6 +217,7 @@
       </div>
       <button class="arrow arrow--next arrow--dark rv-arrow rv-arrow--next" id="rvNext" type="button" aria-label="Следующие отзывы">→</button>
     </div>
+    <div class="rv-dots" id="rvDots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -639,6 +649,6 @@
 </footer>
 
 
-<script src="app.js?v=202612221033" defer></script>
+<script src="app.js?v=202612221051" defer></script>
 </body>
 </html>

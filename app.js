@@ -524,6 +524,14 @@
     if (countEl) countEl.textContent = pad(idx + 1) + (perView > 1 ? '–' + pad(idx + perView) : '') + ' / ' + pad(N);
     prevBtn.disabled = idx === 0; nextBtn.disabled = idx === maxIdx;
     if (bar) { bar.style.width = (perView / N * 100) + '%'; bar.style.transform = 'translateX(' + (idx * 100 / perView) + '%)'; }
+    var dotsEl = document.getElementById('rvDots');
+    if (dotsEl) {
+      if (dotsEl.children.length !== maxIdx + 1) {
+        dotsEl.innerHTML = '';
+        for (var k = 0; k <= maxIdx; k++) { var d = document.createElement('span'); dotsEl.appendChild(d); }
+      }
+      Array.prototype.forEach.call(dotsEl.children, function (d, k) { d.classList.toggle('is-on', k === idx); });
+    }
     slides.forEach(function (s, i) {
       var on = i >= idx && i < idx + perView;
       s.classList.toggle('is-active', on);
@@ -875,3 +883,20 @@ Array.prototype.forEach.call(document.querySelectorAll('.trend__waves, .promo__w
     if (visible && !raf) raf = requestAnimationFrame(frame);
   }).observe(cv);
 });
+
+/* ============================================================ 10. Мобильное меню (бургер) */
+(function () {
+  'use strict';
+  var btn = document.getElementById('navBurger'), menu = document.getElementById('navMenuMobile');
+  if (!btn || !menu) return;
+  function set(open) {
+    document.documentElement.classList.toggle('is-mnav', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+  btn.addEventListener('click', function () { set(!document.documentElement.classList.contains('is-mnav')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1180) set(false); });
+})();
