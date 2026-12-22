@@ -56,6 +56,61 @@
     });
     window.addEventListener('resize', function () { measureSlider(); paintSlider(); });
     measureSlider(); paintSlider();
+
+    /* свайп пальцем и перетаскивание мышью; короткий тап по правой/левой половине листает */
+    var sliderEl = $('#whySlider');
+    var drag = null;
+    sliderEl.style.touchAction = 'pan-y';
+    sliderEl.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, dx: 0, moved: false, base: Math.min(slideIdx * (slideW + slideGap), maxShift), id: e.pointerId, t: Date.now() };
+    });
+    sliderEl.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        drag.moved = true;
+        sliderEl.setPointerCapture(e.pointerId);
+        track.style.transition = 'none';
+        sliderEl.classList.add('is-drag');
+      }
+      drag.dx = dx;
+      var shift = drag.base - dx;
+      if (shift < 0) shift *= .35;
+      if (shift > maxShift) shift = maxShift + (shift - maxShift) * .35;
+      track.style.transform = 'translate3d(' + (-shift) + 'px,0,0)';
+    });
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var d = drag; drag = null;
+      track.style.transition = '';
+      sliderEl.classList.remove('is-drag');
+      if (d.moved) {
+        var step = slideW + slideGap;
+        var fast = Date.now() - d.t < 300 && Math.abs(d.dx) > 30;
+        var n = fast ? (d.dx < 0 ? 1 : -1) : -Math.round(d.dx / step);
+        goSlide(slideIdx + n);
+        return;
+      }
+      if (e && e.type === 'pointerup') {
+        var r = sliderEl.getBoundingClientRect();
+        goSlide(slideIdx + (e.clientX > r.left + r.width / 2 ? 1 : -1));
+      }
+    }
+    sliderEl.addEventListener('pointerup', endDrag);
+    sliderEl.addEventListener('pointercancel', endDrag);
+    sliderEl.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    /* горизонтальная прокрутка тачпадом */
+    var wheelLock = 0;
+    sliderEl.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return;
+      e.preventDefault();
+      var now = Date.now(); if (now < wheelLock) return;
+      wheelLock = now + 450;
+      goSlide(slideIdx + (e.deltaX > 0 ? 1 : -1));
+    }, { passive: false });
   }
 
   /* ============================================================ 2. Подписка */
