@@ -59,9 +59,10 @@
   var DISCOUNT = 0.1; // скидка за членство в ассоциациях и Клубе (Реклама и Дизайн)
 
   /* ============================================================ демо-данные */
-  var KEY = 'adcr-lk-demo-v3';
+  var KEY = 'adcr-lk-demo-v4';
   var SEED = {
     uid: 100, assoc: [], msgDismissed: false, messenger: '',
+    company: { c1: 'Студия «Линия»', c3: '7701234567', c4: '770101001', c5: 'ООО «Линия»', c6: 'Россия', c7: 'Москва', c8: '125009, г. Москва, ул. Тверская, д. 7, оф. 12', c9: '', c10: '044525225', c11: 'ПАО Сбербанк', c12: '30101810400000000225', c13: '40702810938000012345' },
     works: [
       { id: 1, title: 'Ребрендинг кооператива «Поле»', cat: 'design', sub: 1, nom: 'Айдентика', status: 'Проверена', paid: true, team: 1, cover: 'assets/cases/krylya-lyubvi.jpg', images: ['assets/cases/krylya-lyubvi.jpg', 'assets/cases/lososiny.jpg', 'assets/cases/dogumentalki.jpg'] },
       { id: 2, title: 'Ребрендинг кооператива «Поле»', cat: 'design', sub: 1, nom: 'Дизайн упаковки', status: 'Новая', paid: false, team: 1, cover: 'assets/cases/krylya-lyubvi.jpg', images: [] },
@@ -420,9 +421,11 @@
     var anyRd = ch.some(function (w) { return CATS[w.cat].rd; });
     $('#payDiscount').hidden = !(hasDiscount() && anyRd);
     $('#payDiscount').textContent = 'Скидка 10% за членство в ассоциациях учтена для работ «Реклама» и «Дизайн».';
+    var reqOk = renderReq(), invoice = method === 'invoice';
+    $('#reqCard').hidden = !invoice;
     var btn = $('#payBtn');
     btn.textContent = method === 'card' ? 'Оплатить ' + fmt(sumOf(ch)) + ' ₽' : 'Выставить счёт';
-    btn.classList.toggle('is-disabled', !ch.length);
+    btn.classList.toggle('is-disabled', !ch.length || (invoice && !reqOk));
     $('#payForm').hidden = !!payState; $('#payDone').hidden = !payState;
     if (payState) {
       $('#payDoneTitle').textContent = payState === 'card' ? 'Оплата прошла' : 'Счёт выставлен';
@@ -450,6 +453,39 @@
     ch.forEach(function (w) { if (card) w.paid = true; else w.bill = id; });
     save(); payState = card ? 'card' : 'invoice'; sel = null; render();
   });
+  /* реквизиты: короткая карточка в блоке оплаты и правка во всплывающем окне */
+  var REQ_KEYS = ['c5', 'c3', 'c8', 'c10', 'c11', 'c12', 'c13'];
+  function renderReq() {
+    var c = data.company, ok = REQ_KEYS.every(function (k) { return c[k]; });
+    $('#reqName').textContent = c.c5 || 'Юрлицо не указано';
+    $('#reqLine').textContent = [c.c3 && 'ИНН ' + c.c3, c.c4 && 'КПП ' + c.c4, c.c11, c.c13 && 'р/с ···' + c.c13.slice(-4)].filter(Boolean).join(' · ');
+    $('#reqWarn').hidden = ok;
+    $('#reqCard').classList.toggle('is-empty', !ok);
+    $('#reqEdit').textContent = ok ? 'Изменить' : 'Заполнить';
+    return ok;
+  }
+  var reqLast = null;
+  function openReq() {
+    reqLast = document.activeElement;
+    $$('#reqForm [data-req]').forEach(function (i) { i.value = data.company[i.getAttribute('data-req')] || ''; i.classList.remove('is-error'); });
+    $('#reqModal').hidden = false; $('#r5').focus();
+  }
+  function closeReq() { $('#reqModal').hidden = true; if (reqLast) reqLast.focus(); }
+  $('#reqEdit').addEventListener('click', openReq);
+  $('#reqClose').addEventListener('click', closeReq);
+  $('#reqCancel').addEventListener('click', closeReq);
+  $('#reqModal').addEventListener('click', function (e) { if (e.target === this) closeReq(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#reqModal').hidden) closeReq(); });
+  $('#reqForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = null;
+    $$('#reqForm [data-req]').forEach(function (i) { i.value = i.value.trim(); var err = !i.checkValidity(); i.classList.toggle('is-error', err); if (err && !bad) bad = i; });
+    if (bad) { bad.focus(); return; }
+    $$('#reqForm [data-req]').forEach(function (i) { var k = i.getAttribute('data-req'); data.company[k] = i.value; var f = document.getElementById(k); if (f) f.value = i.value; });
+    save(); closeReq(); renderBills();
+  });
+  $('#reqForm').addEventListener('input', function (e) { e.target.classList.remove('is-error'); });
+
   $('#payDoneOk').addEventListener('click', function () { payState = null; renderBills(); });
 
   /* ============================================================ предпросмотр */
@@ -466,6 +502,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#preview').hidden) closePreview(); });
 
   /* ============================================================ профиль, компания, клубы и ассоциации */
+  Object.keys(data.company).forEach(function (k) { var f = document.getElementById(k); if (f) f.value = data.company[k]; });
   var assocBoxes = $$('#assocForm input[type=checkbox]');
   assocBoxes.forEach(function (b, i) { b.checked = data.assoc.indexOf(i) >= 0; });
   $$('form[data-save]').forEach(function (f) {
@@ -473,6 +510,7 @@
       e.preventDefault();
       if (f.id === 'assocForm') data.assoc = assocBoxes.map(function (b, i) { return b.checked ? i : -1; }).filter(function (i) { return i >= 0; });
       if (f.contains($('#p4'))) data.messenger = $('#p4').value.trim();
+      if (f.id === 'companyForm') $$('#companyForm input').forEach(function (i) { data.company[i.id] = i.value.trim(); });
       save(); render();
       var s = $('.form__saved', f); s.hidden = false;
       clearTimeout(f._t); f._t = setTimeout(function () { s.hidden = true; }, 2500);

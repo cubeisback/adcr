@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Личный кабинет — ADCR Awards 2027</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css?v=202612221350">
-<link rel="stylesheet" href="lk.css?v=202612221350">
+<link rel="stylesheet" href="style.css?v=202612221400">
+<link rel="stylesheet" href="lk.css?v=202612221400">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body class="lk-page">
@@ -230,6 +230,12 @@
             <label class="radio"><input type="radio" name="payMethod" value="invoice" checked><span class="radio__dot" aria-hidden="true"></span><span><b>Счёт для юрлица</b><br><small>Счёт-оферта по реквизитам из раздела «Компания»</small></span></label>
             <label class="radio"><input type="radio" name="payMethod" value="card"><span class="radio__dot" aria-hidden="true"></span><span><b>Картой или СБП</b><br><small>Оплата онлайн, чек придёт на почту</small></span></label>
           </div>
+          <div class="req" id="reqCard">
+            <div class="req__head"><span class="lk-label">Счёт выставим на</span><button type="button" class="req__edit" id="reqEdit">Изменить</button></div>
+            <p class="req__name" id="reqName"></p>
+            <p class="req__line" id="reqLine"></p>
+            <p class="req__warn" id="reqWarn" hidden>Не хватает реквизитов для счёта. Заполните их, это займёт минуту.</p>
+          </div>
           <button type="button" class="btn btn--dark pay__btn" id="payBtn">Выставить счёт</button>
         </div>
         <div id="payDone" hidden>
@@ -280,7 +286,7 @@
   <!-- ===================================== Компания -->
   <section class="lk-screen" data-screen="company" aria-labelledby="companyTitle">
     <div class="lk-screen__head"><h2 class="lk-h2" id="companyTitle">Компания</h2></div>
-    <form class="form form--grid" novalidate data-save>
+    <form class="form form--grid" novalidate data-save id="companyForm">
       <div class="lk-alert span2"><span class="lk-alert__ico" aria-hidden="true">!</span><span>Заполняйте данные о компании* корректно. Они будут использованы для формирования счёт-оферты в разделе «Счета и оплата».<br><small>*Участникам блоков «Молодые креаторы» и «Студенты» заполнять эти поля не нужно.</small></span></div>
       <div class="field span2"><label class="field__label" for="c1">Наименование компании / агентства *</label><input class="input" id="c1" value="Студия «Линия»"><p class="field__hint">Данное название будет использоваться Оргкомитетом в СМИ и в иных материалах.</p></div>
       <div class="field span2"><label class="field__label" for="c2">Веб-сайт компании / агентства</label><input class="input" id="c2" type="url"></div>
@@ -339,6 +345,27 @@
   </div>
 </div>
 
+<!-- ============================================================ Реквизиты для счёта -->
+<div class="modal" id="reqModal" hidden>
+  <form class="modal__card req-form" role="dialog" aria-modal="true" aria-labelledby="reqTitle" id="reqForm" novalidate>
+    <div class="modal__body">
+      <div class="req-form__head"><h2 class="lk-h3" id="reqTitle">Реквизиты для счёта</h2><button type="button" class="ico-btn" id="reqClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <p class="lk-muted">Проверьте данные: они попадут в счёт-оферту. Изменения сохранятся и в разделе «Компания».</p>
+      <div class="grid2">
+        <div class="field span2"><label class="field__label" for="r5">Юридическое наименование *</label><input class="input" id="r5" data-req="c5" required></div>
+        <div class="field"><label class="field__label" for="r3">ИНН *</label><input class="input" id="r3" data-req="c3" inputmode="numeric" required pattern="\d{10}|\d{12}"></div>
+        <div class="field"><label class="field__label" for="r4">КПП</label><input class="input" id="r4" data-req="c4" inputmode="numeric" pattern="\d{9}"></div>
+        <div class="field span2"><label class="field__label" for="r8">Юридический адрес *</label><input class="input" id="r8" data-req="c8" required></div>
+        <div class="field"><label class="field__label" for="r10">БИК *</label><input class="input" id="r10" data-req="c10" inputmode="numeric" required pattern="\d{9}"></div>
+        <div class="field"><label class="field__label" for="r11">Банк *</label><input class="input" id="r11" data-req="c11" required></div>
+        <div class="field"><label class="field__label" for="r13">Расчётный счёт *</label><input class="input" id="r13" data-req="c13" inputmode="numeric" required pattern="\d{20}"></div>
+        <div class="field"><label class="field__label" for="r12">Корр. счёт *</label><input class="input" id="r12" data-req="c12" inputmode="numeric" required pattern="\d{20}"></div>
+      </div>
+      <div class="form__actions"><button type="button" class="btn btn--line" id="reqCancel">Отмена</button><button type="submit" class="btn btn--dark">Сохранить реквизиты</button></div>
+    </div>
+  </form>
+</div>
+
 <!-- ============================================================ Подвал (как на главной, без подписки) -->
 <footer class="footer lk-footer" id="footer">
   <div class="container">
@@ -370,6 +397,6 @@
   </div>
 </footer>
 
-<script src="lk.js?v=202612221350"></script>
+<script src="lk.js?v=202612221400"></script>
 </body>
 </html>
