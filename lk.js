@@ -160,12 +160,11 @@
     $('#worksGrid').innerHTML = works.map(function (w) {
       var cover = w.cover ? '<img src="' + esc(w.cover) + '" alt="" loading="lazy">' : '<span class="work__mono" aria-hidden="true">' + esc(CATS[w.cat].name.charAt(0)) + '</span>';
       return '<article class="work">' +
-        '<div class="work__cover">' + cover + '<div class="work__pills"><span class="work__status' + (w.status === 'Проверена' ? ' work__status--checked' : '') + '">' + esc(w.status) + '</span>' +
-          '<span class="work__status' + (w.paid ? '' : ' work__status--due') + '">' + (w.paid ? 'Оплачено' : 'Не оплачено') + '</span></div></div>' +
+        '<div class="work__cover">' + cover + '<span class="work__status' + (w.status === 'Проверена' ? ' work__status--checked' : '') + '">' + esc(w.status) + '</span></div>' +
         '<p class="work__cat">' + esc(catLine(w)) + '</p>' +
         '<h3 class="work__title">' + esc(w.title) + '</h3>' +
         '<p class="work__nom">' + esc(w.nom) + '</p>' +
-        '<div class="work__foot"><div class="work__acts">' +
+        '<div class="work__foot"><span class="work__pay' + (w.paid ? ' is-paid' : '') + '">' + (w.paid ? 'Оплачено' : 'Не оплачено') + '</span><div class="work__acts">' +
           '<button type="button" class="ico-btn" data-act="preview" data-id="' + w.id + '" aria-label="Предпросмотр" title="Предпросмотр">' + ICONS.eye + '</button>' +
           '<button type="button" class="ico-btn" data-act="edit" data-id="' + w.id + '" aria-label="Редактировать" title="Редактировать">' + ICONS.edit + '</button>' +
           '<button type="button" class="ico-btn" data-act="copy" data-id="' + w.id + '" aria-label="Скопировать" title="Скопировать в другую номинацию">' + ICONS.copy + '</button>' +
