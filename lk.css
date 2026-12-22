@@ -234,22 +234,59 @@ select.input { appearance: none; padding-right: 44px; background: var(--white) u
   .modal__body { padding: 24px 20px; }
 }
 
-/* ------------------------------------------------------------------ админка */
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.adm-reset { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-.adm-block { padding-bottom: 96px; scroll-margin-top: 160px; }
-.adm-note { margin: -24px 0 24px; }
-.adm-filters { display: flex; gap: 12px; }
-.adm-filters .input { width: auto; min-width: 220px; }
-.adm-table { min-width: 1100px; }
-.adm-table td { font-size: 14px; }
-.adm-table .input { min-height: 40px; padding: 8px 40px 8px 12px; font-size: 14px; width: auto; background-position: right 12px center; }
-.adm-table b { font-weight: 500; }
-.adm-table small { display: block; color: var(--grey); font-size: 13px; margin-top: 2px; }
-.adm-radios { display: flex; gap: 32px; flex-wrap: wrap; }
-.adm-empty { color: var(--grey); font-size: 14px; }
+/* ------------------------------------------------------------------ правки по ТЗ (22.12) */
+@media (min-width: 721px) { .lk-head__row { align-items: center; } }
+.lk-remind { margin-bottom: 40px; flex-wrap: wrap; }
+.lk-remind > span:nth-child(2) { flex: 1 1 320px; }
+.lk-remind__close { background: none; border: 0; color: var(--white); font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.lk-alert small { font-size: 13px; color: var(--grey-med); }
+.lk-timer { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 24px 32px; margin-bottom: 48px; background: var(--ink); color: var(--white); }
+.lk-timer .lk-label { color: var(--grey-med); margin-bottom: 8px; }
+.lk-timer__title { font-family: var(--sans); font-weight: 700; font-size: 32px; line-height: 1.2; letter-spacing: -.02em; }
+.lk-timer__clock { display: flex; gap: 24px; }
+.lk-timer__clock span { display: flex; flex-direction: column; align-items: center; min-width: 56px; }
+.lk-timer__clock b { font-family: var(--sans); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lk-timer__clock i { font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; text-transform: uppercase; color: var(--grey-med); }
+.lk-tip { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: var(--grey); }
+.lk-tip__ico { flex: none; width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-family: var(--mono); font-size: 12px; color: var(--black); }
+.lk-req { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--grey); }
+.lk-req b { color: var(--black); font-weight: 500; }
+.lk-req ul { padding-left: 18px; list-style: disc; }
+.field__hint--strong { font-size: 14px; }
+.field__hint u { text-underline-offset: 2px; }
+.field--count { max-width: 420px; }
+.cat:disabled { opacity: .35; cursor: not-allowed; }
+.work__pills { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+.work__pills .work__status { position: static; }
+.work__status--due { background: var(--black); color: var(--white); }
+.work__foot { justify-content: flex-end; }
+
+/* множественные поля «Добавить ещё» */
+.multi { display: flex; flex-direction: column; gap: 8px; }
+.multi__row { display: flex; gap: 8px; }
+.multi__row > :first-child { flex: 1; min-width: 0; }
+.multi__row .ico-btn { width: 49px; height: 49px; flex: none; }
+.field > .btn--sm { align-self: flex-start; }
+
+/* галерея изображений с перетаскиванием */
+.gallery-field { width: 100%; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.gallery:empty { display: none; }
+.thumb { position: relative; aspect-ratio: 4 / 3; background: #EEE; overflow: hidden; cursor: grab; touch-action: none; user-select: none; transition: transform .2s var(--ease), opacity .2s var(--ease); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.thumb__num { position: absolute; left: 8px; top: 8px; min-width: 24px; height: 24px; padding: 0 6px; display: grid; place-items: center; border-radius: 999px; background: var(--white); font-family: var(--mono); font-size: 12px; }
+.thumb__del { position: absolute; right: 6px; top: 6px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--white); cursor: pointer; }
+.thumb__del svg { width: 14px; height: 14px; }
+.thumb.is-drag { opacity: .4; }
+.thumb.is-over { outline: 2px solid var(--black); outline-offset: 2px; }
+.file--drop { justify-content: center; min-height: 96px; text-align: center; }
+.file--drop.is-over { border-color: var(--black); color: var(--black); background: #F4F4F4; }
+.pay__discount { font-size: 14px; color: var(--white); }
 @media (max-width: 720px) {
-  .adm-filters { flex-direction: column; width: 100%; }
-  .adm-filters .input { width: 100%; }
-  .adm .lk-screen__head { flex-direction: column; align-items: flex-start; }
+  .lk-timer { padding: 20px; margin: 0 calc(var(--pad-x) * -1) 32px; }
+  .lk-timer__title { font-size: 24px; }
+  .lk-timer__clock { gap: 12px; }
+  .lk-timer__clock b { font-size: 28px; }
+  .lk-timer__clock span { min-width: 44px; }
+  .gallery { grid-template-columns: repeat(3, 1fr); gap: 8px; }
 }
