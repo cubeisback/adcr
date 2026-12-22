@@ -317,3 +317,9 @@ select.input { appearance: none; padding-right: 44px; background: var(--white) u
 .bill-item__cat { font-size: 13px; color: var(--grey); }
 .bill-item__sum { white-space: nowrap; color: var(--grey); font-size: 14px; }
 .table { min-width: 900px; }
+
+/* статус оплаты в карточке: пилюли, «Оплачено» зелёным */
+:root { --paid: #1F8A4C; --paid-bg: #E5F4EB; }
+.work__pay { height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--black); font-weight: 600; }
+.work__pay::before { width: 7px; height: 7px; }
+.work__pay.is-paid { color: var(--paid); background: var(--paid-bg); border-color: var(--paid-bg); font-weight: 600; }
